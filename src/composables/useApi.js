@@ -1,5 +1,10 @@
 import { getPreferenceBoolean, getPreferenceString } from "./usePreferences.js";
 
+// Wire shape constants for GET /streams/:id (matches backend Streams.SHAPE_*).
+// Legacy default (1, also when ?shape= absent): top-level dash/hls/audioStreams/videoStreams.
+// Modes (2): availableModes + defaultMode. SABR-aware paths must opt in to this.
+export const STREAMS_SHAPE_MODE = 2;
+
 export function fetchJson(url, params, options) {
     if (params) {
         url = new URL(url);

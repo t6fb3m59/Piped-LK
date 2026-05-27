@@ -368,7 +368,7 @@ import ToastComponent from "./ToastComponent.vue";
 import UiCheckbox from "./ui/Checkbox.vue";
 import { parseTimeParam } from "@/utils/Misc";
 import { purifyHTML, rewriteDescription } from "@/utils/HtmlUtils";
-import { fetchJson, apiUrl } from "@/composables/useApi.js";
+import { fetchJson, apiUrl, STREAMS_SHAPE_MODE } from "@/composables/useApi.js";
 import {
     getPreferenceBoolean,
     getPreferenceNumber,
@@ -468,7 +468,7 @@ const youtubeVideoHref = computed(() => {
 });
 
 function fetchVideo() {
-    return fetchJson(apiUrl() + "/streams/" + getVideoId());
+    return fetchJson(apiUrl() + "/streams/" + getVideoId() + "?shape=" + STREAMS_SHAPE_MODE);
 }
 
 async function fetchSponsors() {
