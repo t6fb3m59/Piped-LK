@@ -743,7 +743,9 @@ async function loadVideo() {
                             );
                             return data?.availableModes?.sabr;
                         },
-                        onReloadFailed: () => emit("needsReload"),
+                        onReloadFailed: () => {
+                            error.value = 1;
+                        },
                     });
                     uri = setup.manifestUri;
                     pendingSabrDispose = setup.dispose;
