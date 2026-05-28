@@ -72,6 +72,7 @@ import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { parseTimeParam } from "@/utils/Misc";
 import ModalComponent from "./ModalComponent.vue";
+import { apiUrl, fetchJson, STREAMS_SHAPE_MODE } from "@/composables/useApi.js";
 import {
     getPreferenceBoolean,
     getPreferenceNumber,
@@ -736,7 +737,13 @@ async function loadVideo() {
                         sabr: sabrBlock,
                         duration: props.video.duration,
                         captions: props.video.subtitles || [],
-                        onReloadRequested: () => emit("needsReload"),
+                        fetchFreshSabr: async () => {
+                            const data = await fetchJson(
+                                apiUrl() + "/streams/" + props.video.id + "?shape=" + STREAMS_SHAPE_MODE,
+                            );
+                            return data?.availableModes?.sabr;
+                        },
+                        onReloadFailed: () => emit("needsReload"),
                     });
                     uri = setup.manifestUri;
                     pendingSabrDispose = setup.dispose;
