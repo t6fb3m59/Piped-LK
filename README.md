@@ -2,7 +2,9 @@
 
 A personal fork of [Piped](#piped) (upstream README preserved below). This fork will either be integrated upstream or made into a fully fledged fork at a later date. I am struggling to decide which is better/ possible and do not have time at the moment for either.
 
-Update: I have started moving the fixes upstream. SABR will likely be the last and take longer.
+Update 1: I have started moving the fixes upstream. SABR will likely be the last and take longer.
+
+Update 2: Many PRs have been submitted, but the work on this front has mainly been cancelled on my part. While upstreaming my work I observed new limitations from Botguard. I have some promising leads and there is functional playback in this space (Freetube). Unfortunately Freetube does use a browser for running JS which is untenable for large instances or self-hosters with weaker hardware. I will do my best to provide something similar to and compatible with Piped, however browsers might end up a requirement.
 
 ## Where to find the images
 
